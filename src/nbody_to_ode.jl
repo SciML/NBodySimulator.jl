@@ -76,16 +76,6 @@ end
 
 function gather_accelerations_for_potentials(
         simulation::NBodySimulation{
-            CustomAccelerationSystem,
-        }
-    )
-    acceleration_functions = []
-    push!(acceleration_functions, simulation.system.acceleration)
-    return acceleration_functions
-end
-
-function gather_accelerations_for_potentials(
-        simulation::NBodySimulation{
             <:PotentialNBodySystem,
         }
     )
@@ -348,14 +338,6 @@ function obtain_data_for_electrostatic_interaction(system::WaterSPCFw)
         exclude[Oind + 2] = [Oind, Oind + 1, Oind + 2, 3 * n + 1]
     end
     return (qs, ms, indxs, exclude)
-end
-
-function obtain_data_for_electrostatic_interaction(system::NBodySystem)
-    bodies = system.bodies
-    n = length(bodies)
-    qs = zeros(typeof(first(bodies).m), n)
-    ms = zeros(typeof(first(bodies).m), n)
-    return (qs, ms)
 end
 
 function obtain_data_for_valence_angle_harmonic_interaction(system::WaterSPCFw)

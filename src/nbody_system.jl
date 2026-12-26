@@ -63,12 +63,6 @@ struct GravitationalSystem{bType <: MassBody, gType <: Real} <: BasicPotentialSy
     G::gType
 end
 
-struct CustomAccelerationSystem{bType <: Body} <: NBodySystem
-    bodies::Vector{bType}
-    acceleration::Any # f(u, v, i, system)
-    parameters::Vector{<:Number}
-end
-
 struct PotentialNBodySystem{bType <: Body} <: NBodySystem
     bodies::Vector{bType}
     potentials::Dict{Symbol, <:PotentialParameters}
