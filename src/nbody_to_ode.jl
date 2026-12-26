@@ -457,6 +457,21 @@ function SciMLBase.ODEProblem(simulation::NBodySimulation{<:PotentialNBodySystem
     return ODEProblem(ode_system!, hcat(u0, v0), simulation.tspan)
 end
 
+# Second half of the first-order system for a `SecondOrderODEProblem`: `du = v`.
+_velocity_rhs!(du, v, u, p, t) = (du .= v)
+
+# Build the `SecondOrderODEProblem` with `FunctionWrapperSpecialize`. Each system builds
+# its own closure type, so a specialized problem makes `solve` recompile the whole
+# integrator for every system and algorithm pair. With the right-hand sides wrapped in
+# function wrappers the problem type depends only on the array and time types, so `solve`
+# is compiled once per algorithm and shared by all systems.
+function _second_order_problem(soode_system!, v0, u0, tspan)
+    f = SciMLBase.DynamicalODEFunction{true, SciMLBase.FunctionWrapperSpecialize}(
+        soode_system!, _velocity_rhs!
+    )
+    return SecondOrderODEProblem(f, v0, u0, tspan)
+end
+
 function SciMLBase.SecondOrderODEProblem(
         simulation::NBodySimulation{
             <:PotentialNBodySystem,
@@ -487,7 +502,7 @@ function SciMLBase.SecondOrderODEProblem(
             return
         end
     end
-    return SecondOrderODEProblem(soode_system!, v0, u0, simulation.tspan)
+    return _second_order_problem(soode_system!, v0, u0, simulation.tspan)
 end
 
 function SciMLBase.SecondOrderODEProblem(simulation::NBodySimulation{<:WaterSPCFw})
@@ -532,7 +547,7 @@ function SciMLBase.SecondOrderODEProblem(simulation::NBodySimulation{<:WaterSPCF
         end
     end
 
-    return SecondOrderODEProblem(soode_system!, v0, u0, simulation.tspan)
+    return _second_order_problem(soode_system!, v0, u0, simulation.tspan)
 end
 
 function gather_accelerations_for_potentials(simulation::NBodySimulation{<:WaterSPCFw})
