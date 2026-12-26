@@ -96,4 +96,42 @@
         sol = solve(prob, Tsit5(), dt = big"0.001", adaptive = false, save_everystep = false)
         @test eltype(sol.u[end]) == BigFloat
     end
+
+    @testset "Problem type does not depend on the system" begin
+        # `solve` is compiled once per problem type. Different systems must therefore
+        # build the same problem type, or every new system recompiles the integrator.
+        bodies = [
+            MassBody(SVector(0.0, 0.0, 0.0), SVector(0.0, 0.0, 0.0), 1.0),
+            MassBody(SVector(1.0, 0.0, 0.0), SVector(0.0, 1.0, 0.0), 1.0),
+        ]
+        gravitational = NBodySimulation(GravitationalSystem(bodies, 1.0), (0.0, 1.0))
+        lennard_jones = NBodySimulation(
+            PotentialNBodySystem(
+                bodies, Dict(:lennard_jones => LennardJonesParameters(1.0, 0.5, 1.5))
+            ),
+            (0.0, 1.0), CubicPeriodicBoundaryConditions(4.0)
+        )
+        charged = NBodySimulation(
+            ChargedParticles(
+                [ChargedParticle(b.r, b.v, b.m, 1.0e-3) for b in bodies], 9.0e9
+            ), (0.0, 1.0)
+        )
+
+        T = typeof(SecondOrderODEProblem(gravitational))
+        @test typeof(SecondOrderODEProblem(lennard_jones)) === T
+        @test typeof(SecondOrderODEProblem(charged)) === T
+
+        # The type-erased right-hand side still integrates correctly: two unit masses
+        # (G = 1) on a circular orbit of separation 1 each move at v = 1/sqrt(2)
+        # (m v^2 / r = G m^2 / d^2 with r = d / 2) and return after T = 2 pi r / v.
+        v = 1 / sqrt(2)
+        period = pi * sqrt(2)
+        circular = [
+            MassBody(SVector(-0.5, 0.0, 0.0), SVector(0.0, -v, 0.0), 1.0),
+            MassBody(SVector(0.5, 0.0, 0.0), SVector(0.0, v, 0.0), 1.0),
+        ]
+        orbit = NBodySimulation(GravitationalSystem(circular, 1.0), (0.0, period))
+        result = run_simulation(orbit, Tsit5(), reltol = 1.0e-10, abstol = 1.0e-10)
+        @test get_position(result, period) ≈ get_position(result, 0.0) atol = 1.0e-6
+    end
 end
