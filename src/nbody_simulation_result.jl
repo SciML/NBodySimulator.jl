@@ -783,12 +783,6 @@ function msd(sr::SimulationResult{<:WaterSPCFw})
 end
 
 # coordinates should be in angstroms
-function save(f::File{format"ProteinDataBank"}, sr::SimulationResult)
-    return open(f, "w") do s
-        write_pdb_data(s, sr)
-    end
-end
-
 function write_pdb_data(f::IO, sr::SimulationResult{<:WaterSPCFw})
     L = 10 * sr.simulation.boundary_conditions.L
     strL = @sprintf("%9.3f", L)
@@ -884,12 +878,6 @@ function save_to_pdb(sr::SimulationResult, f)
     end
 end
 
-function load(f::File{format"ProteinDataBank"})
-    return open(f) do s
-        skipmagic(s)  # skip over the magic bytes
-        extract_from_pdb(s)
-    end
-end
 """
 Molecules for the SPC/Fw water model can be imported from a PDB file.
 

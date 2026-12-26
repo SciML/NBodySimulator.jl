@@ -390,7 +390,6 @@ Using the tools of NBodySimulator, one can export the results of a simulation in
 save_to_pdb(result, "path_to_a_new_pdb_file.pdb")
 ```
 
-In the future, it will be possible to export results via the FileIO interface and its `save` function.
 Using Plots.jl, one can draw the positions of particles at any time of simulation or create an animation of moving particles, molecules of water:
 
 ```julia

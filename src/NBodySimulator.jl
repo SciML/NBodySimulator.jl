@@ -5,7 +5,6 @@ module NBodySimulator
 
 import DocStringExtensions
 using CommonSolve: solve
-using FileIO: @format_str, File, skipmagic
 using LinearAlgebra: cross, dot, norm, normalize
 using PrecompileTools: @compile_workload, @setup_workload
 using Printf: @sprintf
