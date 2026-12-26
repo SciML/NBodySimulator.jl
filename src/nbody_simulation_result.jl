@@ -589,21 +589,6 @@ end
     end
 end
 
-function distancies(result::SimulationResult, time::Real)
-    n = length(result.simulation.system.bodies)
-    cc = get_position(result, time)
-
-    d = Float64[]
-    for i in 1:n
-        for j in 1:n
-            if i != j
-                push!(d, norm(cc[:, i] - cc[:, j]))
-            end
-        end
-    end
-    return d
-end
-
 @recipe function initial_distribution(sr::SimulationResult{<:WaterSPCFw}, time::Real = 0.0)
     n = length(sr.simulation.system.bodies)
 
