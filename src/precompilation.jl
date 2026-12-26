@@ -23,11 +23,10 @@
         system_lj = PotentialNBodySystem(bodies_lj, Dict(:lennard_jones => lj_params))
         simulation_lj = NBodySimulation(system_lj, (0.0, 0.1), pbc)
 
-        # Run with default solver (Tsit5)
-        result_lj = run_simulation(simulation_lj)
-
-        # Run with VelocityVerlet (common for molecular dynamics)
-        result_lj_vv = run_simulation(simulation_lj, VelocityVerlet(), dt = 0.01)
+        # Run with VelocityVerlet (common for molecular dynamics). `solve` is compiled
+        # once per algorithm for every system (see `_second_order_problem`), so this
+        # and the default-solver run above cover each other's integrators.
+        result_lj = run_simulation(simulation_lj, VelocityVerlet(), dt = 0.01)
 
         # Access LJ result data
         get_position(result_lj, 0.05)
