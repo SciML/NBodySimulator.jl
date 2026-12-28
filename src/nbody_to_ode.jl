@@ -422,9 +422,14 @@ function SciMLBase.ODEProblem(simulation::NBodySimulation{<:PotentialNBodySystem
 
     ode_system! = let acceleration_functions = tuple(acceleration_functions...), T = T
         function ode_system!(du, u, p, t)
+            du[:, 1:n] = @view u[:, (n + 1):(2n)]
+            if isempty(acceleration_functions)
+                du[:, (n + 1):(2n)] .= zero(T)
+                return
+            end
+
             positions = u[:, 1:n]
             velocities = u[:, (n + 1):end]
-            du[:, 1:n] = @view u[:, (n + 1):(2n)]
 
             return @inbounds for i in 1:n
                 du[1, n + i] = zero(T)
