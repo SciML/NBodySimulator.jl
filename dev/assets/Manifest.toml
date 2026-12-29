@@ -193,10 +193,10 @@ weakdeps = ["InverseFunctions"]
 
 [[deps.ConcreteStructs]]
 deps = ["PrecompileTools"]
-git-tree-sha1 = "6d1cb0aa10a500c030b9d756f9e598625f2e7a40"
+git-tree-sha1 = "30462aea526799b68c47124f191298d5b4a77426"
 registries = "General"
 uuid = "2569d6c7-a4a2-43d3-a901-331e8e4be471"
-version = "0.2.11"
+version = "0.2.12"
 
 [[deps.ConstructionBase]]
 git-tree-sha1 = "b1bc10667320dd5367aff450a992c951ea38fbbc"
@@ -723,7 +723,7 @@ version = "0.2.9"
 deps = ["CommonSolve", "DocStringExtensions", "LinearAlgebra", "OrdinaryDiffEqRKN", "OrdinaryDiffEqSymplecticRK", "OrdinaryDiffEqTsit5", "PrecompileTools", "Printf", "Random", "RecipesBase", "RecursiveArrayTools", "SciMLBase", "StaticArrays", "StaticArraysCore"]
 path = "/home/runner/_work/NBodySimulator.jl/NBodySimulator.jl"
 uuid = "0e6f8da7-a7fc-5c8b-a220-74e902c310f9"
-version = "1.16.2"
+version = "1.16.3"
 
 [[deps.NetworkOptions]]
 uuid = "ca575930-c2e3-43a9-ace4-1e988b2c1908"
@@ -1069,10 +1069,10 @@ version = "2.1.2"
 
 [[deps.SciMLOperators]]
 deps = ["Accessors", "Adapt", "ArrayInterface", "DocStringExtensions", "LinearAlgebra", "PrecompileTools", "SciMLPublic"]
-git-tree-sha1 = "44a12ac390ad3b29d717d5d1a414c7492f5e5754"
+git-tree-sha1 = "dea717be0eb06681f75eada4217fbaaed9f276b8"
 registries = "General"
 uuid = "c0aeaf25-5076-4817-a8d5-81caf7dfa961"
-version = "1.32.0"
+version = "1.32.1"
 
     [deps.SciMLOperators.extensions]
     SciMLOperatorsDifferentiationInterfaceExt = ["ADTypes", "DifferentiationInterface"]

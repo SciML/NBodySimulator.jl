@@ -90,15 +90,15 @@ e_tot = total_energy(result, t)</code></pre><h2 id="Plotting-Images"><a class="d
 plot(result)
 animate(result, &quot;path_to_file.gif&quot;)</code></pre><p>Makie.jl also has a recipe for plotting the results of N-body simulations.</p><h2 id="Contributing"><a class="docs-heading-anchor" href="#Contributing">Contributing</a><a id="Contributing-1"></a><a class="docs-heading-anchor-permalink" href="#Contributing" title="Permalink"></a></h2><ul><li><p>Please refer to the SciML ColPrac: Contributor&#39;s Guide on Collaborative Practices for Community Packages for guidance on PRs, issues, and other matters relating to contributing to SciML.</p></li><li><p>See the <a href="https://github.com/SciML/SciMLStyle">SciML Style Guide</a> for common coding practices and other style decisions.</p></li><li><p>There are a few community forums:</p><ul><li>The #diffeq-bridged and #sciml-bridged channels in the <a href="https://julialang.org/slack/">Julia Slack</a></li><li>The #diffeq-bridged and #sciml-bridged channels in the <a href="https://julialang.zulipchat.com/#narrow/stream/279055-sciml-bridged">Julia Zulip</a></li><li>On the <a href="https://discourse.julialang.org">Julia Discourse forums</a></li><li>See also <a href="https://sciml.ai/community/">SciML Community page</a></li></ul></li></ul><h2 id="Reproducibility"><a class="docs-heading-anchor" href="#Reproducibility">Reproducibility</a><a id="Reproducibility-1"></a><a class="docs-heading-anchor-permalink" href="#Reproducibility" title="Permalink"></a></h2><details><summary>The documentation of this SciML package was built using these direct dependencies,</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr32"><span class="sgr1">Status</span></span> `~/_work/NBodySimulator.jl/NBodySimulator.jl/docs/Project.toml`
   <span class="sgr90">[e30172f5] </span>Documenter v1.20.0
-  <span class="sgr90">[0e6f8da7] </span>NBodySimulator v1.16.2 `~/_work/NBodySimulator.jl/NBodySimulator.jl`</code></pre></details><details><summary>and using this machine and Julia version.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.13.6
+  <span class="sgr90">[0e6f8da7] </span>NBodySimulator v1.16.3 `~/_work/NBodySimulator.jl/NBodySimulator.jl`</code></pre></details><details><summary>and using this machine and Julia version.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.13.6
 Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 192 × AMD EPYC 9455 48-Core Processor
+  CPU: 128 × AMD EPYC 9354 32-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
   GC: Built with stock GC
 Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)
 Environment:
@@ -117,7 +117,7 @@ Environment:
   <span class="sgr90">[38540f10] </span>CommonSolve v0.2.15
   <span class="sgr90">[34da2185] </span>Compat v4.18.1
   <span class="sgr90">[a33af91c] </span>CompositionsBase v0.1.2
-  <span class="sgr90">[2569d6c7] </span>ConcreteStructs v0.2.11
+  <span class="sgr90">[2569d6c7] </span>ConcreteStructs v0.2.12
   <span class="sgr90">[187b0558] </span>ConstructionBase v1.6.1
   <span class="sgr90">[a8cc5b0e] </span>Crayons v4.2.0
   <span class="sgr90">[9a962f9c] </span>DataAPI v1.16.0
@@ -153,7 +153,7 @@ Environment:
   <span class="sgr90">[d0879d2d] </span>MarkdownAST v0.1.3
   <span class="sgr90">[bb5d69b7] </span>MaybeInplace v0.1.10
   <span class="sgr90">[46d2c3a1] </span>MuladdMacro v0.2.9
-  <span class="sgr90">[0e6f8da7] </span>NBodySimulator v1.16.2 `~/_work/NBodySimulator.jl/NBodySimulator.jl`
+  <span class="sgr90">[0e6f8da7] </span>NBodySimulator v1.16.3 `~/_work/NBodySimulator.jl/NBodySimulator.jl`
   <span class="sgr90">[be0214bd] </span>NonlinearSolveBase v2.59.6
   <span class="sgr90">[bac558e1] </span>OrderedCollections v2.0.3
   <span class="sgr90">[bbf590c4] </span>OrdinaryDiffEqCore v4.23.5
@@ -174,7 +174,7 @@ Environment:
   <span class="sgr90">[0bca4576] </span>SciMLBase v3.63.11
   <span class="sgr90">[19f34311] </span>SciMLJacobianOperators v0.1.21
   <span class="sgr90">[a6db7da4] </span>SciMLLogging v2.1.2
-  <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.32.0
+  <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.32.1
   <span class="sgr90">[431bcebd] </span>SciMLPublic v1.3.2
   <span class="sgr90">[53ae85a6] </span>SciMLStructures v1.10.7
   <span class="sgr90">[67d14529] </span>SimpleImageMetadata v0.1.0
@@ -237,4 +237,4 @@ Environment:
   <span class="sgr90">[8e850ede] </span>nghttp2_jll v1.72.0+0
   <span class="sgr90">[3f19e933] </span>p7zip_jll v17.8.5+0
 <span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr33">⌅</span> have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`</code></pre></details>You can also download the 
-<a href="<p>You can also download the <a href="https://github.com/SciML/NBodySimulator.jl/tree/gh-pages/v1.16.2/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/NBodySimulator.jl/tree/gh-pages/v1.16.2/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="examples/">Examples »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 19:54">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+<a href="<p>You can also download the <a href="https://github.com/SciML/NBodySimulator.jl/tree/gh-pages/v1.16.3/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/NBodySimulator.jl/tree/gh-pages/v1.16.3/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="examples/">Examples »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 20:58">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
